@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌾 Happy Rice Feeding Ceremony 🌾</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle, #fff8dc, #ffe4e1);
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 2.8em;
+      color: #d2691e;
+      animation: sparkle 3s infinite;
+    }
+    #omSymbol {
+      font-size: 3em;
+      color: #8b0000;
+      display: none;
+      animation: omGlow 2s infinite;
+    }
+    @keyframes sparkle {
+      0% { text-shadow: 0 0 5px gold; }
+      50% { text-shadow: 0 0 20px orange; }
+      100% { text-shadow: 0 0 5px gold; }
+    }
+    @keyframes omGlow {
+      0% { text-shadow: 0 0 5px crimson; }
+      50% { text-shadow: 0 0 20px firebrick; }
+      100% { text-shadow: 0 0 5px crimson; }
+    }
+    .auth-box {
+      max-width: 320px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ffdab9;
+      animation: fadeIn 1s ease-in;
+    }
+    input {
+      width: 90%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 20px;
+      background: #ff7f50;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      margin: 5px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff4500;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+      padding: 0 20px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 12px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: fadeIn 1s ease-in;
+    }
+    .gallery img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ffa07a;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    #giftBox {
+      display: none;
+      margin-top: 30px;
+    }
+    #giftBox img {
+      width: 220px;
+      cursor: pointer;
+      animation: bounce 1s infinite, glow 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes glow {
+      0% { box-shadow: 0 0 10px gold; }
+      50% { box-shadow: 0 0 30px orange; }
+      100% { box-shadow: 0 0 10px gold; }
+    }
+    .wish {
+      font-size: 1.4em;
+      margin-top: 20px;
+      color: #d2691e;
+      animation: sparkle 3s infinite;
+    }
+    .rice {
+      position: fixed;
+      top: -20px;
+      left: 50%;
+      font-size: 1.2em;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div id="omSymbol">🕉️</div>
+  <h1>🌾 Happy Rice Feeding Ceremony 🌾</h1>
+
+  <div class="auth-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div id="giftBox">
+    <h2>🎁 Click the Gift to Reveal!</h2>
+    <img src="12.jpg" onclick="revealPhotos()" />
+    <p class="wish">Wishing you a lifetime of joy, love, and delicious memories!</p>
+  </div>
+
+  <div class="gallery" id="gallery" style="display:none;">
+    <img src="0.jpg" />
+    <img src="1.jpg" />
+    <img src="2.jpg" />
+    <img src="3.jpg" />
+    <img src="4.jpg" />
+    <img src="5.jpg" />
+    <img src="6.jpg" />
+    <img src="7.jpg" />
+    <img src="8.jpg" />
+    <img src="9.jpg" />
+    <img src="10.jpg" />
+    <img src="11.jpg" />
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "aanvi" && pass === "anusailendra") {
+        alert("✅ Welcome Aanvi!");
+        document.querySelector(".auth-box").style.display = "none";
+        document.getElementById("giftBox").style.display = "block";
+        document.getElementById("omSymbol").style.display = "block";
+        dropRice();
+      } else {
+        alert("❌ Invalid credentials!");
+      }
+    }
+
+    function revealPhotos() {
+      document.getElementById("gallery").style.display = "grid";
+      alert("📸 Enjoy the beautiful memories!");
+    }
+
+    function dropRice() {
+      for (let i = 0; i < 30; i++) {
+        const grain = document.createElement("div");
+        grain.className = "rice";
+        grain.style.left = Math.random() * window.innerWidth + "px";
+        grain.style.animationDuration = (3 + Math.random() * 3) + "s";
+        grain.innerText = "🌾";
+        document.body.appendChild(grain);
+        setTimeout(() => grain.remove(), 6000);
+      }
+    }
+  </script>
+</body>
+</html>
